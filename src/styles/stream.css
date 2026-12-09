@@ -1,0 +1,126 @@
+/* Stream & Socials Section */
+.stream {
+  gap: 32px;
+}
+
+.stream__player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 810px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 32px;
+  background: linear-gradient(180deg, var(--color-bg-surface-from) 0%, var(--color-bg-surface-to) 100%);
+}
+
+.stream__icon {
+  width: 55px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.stream__label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--color-label-secondary);
+  text-align: center;
+}
+
+.stream__socials {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 72px;
+  flex-wrap: wrap;
+}
+
+/* Social Group */
+.social-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-group__title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  color: var(--color-label-secondary);
+  text-align: center;
+}
+
+.social-group__links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-group__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 16px;
+  background: linear-gradient(180deg, var(--color-bg-surface-from) 0%, var(--color-bg-surface-to) 100%);
+  border: 1px solid transparent;
+  transition:
+    border-color var(--duration-ui) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-group__link:hover {
+    border-color: rgba(19, 205, 255, 0.45);
+  }
+}
+
+.social-group__link:active {
+  transform: scale(0.95);
+}
+
+.social-group__icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Footer Disclaimer */
+.site-footer {
+  width: 100%;
+  max-width: 816px;
+  padding-inline: 24px;
+  text-align: center;
+}
+
+.site-footer__text {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  color: var(--color-label-muted);
+}
+
+@media (max-width: 640px) {
+  .stream__socials {
+    gap: 32px;
+  }
+
+  .stream__label,
+  .social-group__title {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .site-footer__text {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

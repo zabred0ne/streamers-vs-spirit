@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Choreographed Motion & Scroll Reveals (emil-design-eng principles)
+   Compositor-friendly properties only (transform, opacity, clip-path, filter).
+   ========================================================================== */
+
+/* 1. Hero orchestrated opening sequence */
+@keyframes hero-bg-settle {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes hero-team-left-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-team-right-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-title-wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-vs-stamp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.26);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-fade-settle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero__bg-image {
+  animation: hero-bg-settle 900ms var(--ease-out) both;
+}
+
+.hero__team-image--streamers {
+  animation: hero-team-left-enter 760ms var(--ease-out) 90ms both;
+}
+
+.hero__team-image--spirit {
+  animation: hero-team-right-enter 760ms var(--ease-out) 90ms both;
+}
+
+.hero__title-top {
+  animation: hero-title-wipe 560ms var(--ease-out) 170ms both;
+}
+
+.hero__title-bottom {
+  animation: hero-title-wipe 560ms var(--ease-out) 250ms both;
+}
+
+.hero__title-vs {
+  animation: hero-vs-stamp 420ms var(--ease-out) 350ms both;
+}
+
+.hero__subtitle {
+  animation: hero-fade-settle 480ms var(--ease-out) 410ms both;
+}
+
+.hero__actions {
+  animation: hero-fade-settle 480ms var(--ease-out) 480ms both;
+}
+
+.hero__timer {
+  animation: hero-fade-settle 520ms var(--ease-out) 550ms both;
+}
+
+/* 2. Tab panel switch crossfade */
+@keyframes panel-switch-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.map-events__list--switching,
+.leaderboard__list--switching {
+  animation: panel-switch-in 240ms var(--ease-out) both;
+}
+
+/* 3. Subtle trophy levitation & tactical arrow cues */
+@keyframes jersey-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes stream-standby {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+/* 4. Section divider center-out draw */
+.page__divider--reveal {
+  opacity: 0;
+  transform: scaleX(0.25);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 680ms var(--ease-out);
+}
+
+.page__divider--reveal.reveal--visible {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* 5. Shared Section Header scroll choreography */
+.reveal .section__eyebrow {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.reveal .section__title {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 500ms var(--ease-out) 70ms,
+    clip-path 560ms var(--ease-out) 70ms,
+    transform 560ms var(--ease-out) 70ms;
+}
+
+.reveal .section__subtitle {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 460ms var(--ease-out) 150ms,
+    transform 460ms var(--ease-out) 150ms;
+}
+
+.reveal--visible .section__eyebrow,
+.reveal--visible .section__title,
+.reveal--visible .section__subtitle {
+  opacity: 1;
+  clip-path: inset(0 0 0% 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Predictions: Jersey icon, Match Result parallelograms, Event rows */
+.reveal .predictions__icon {
+  opacity: 0;
+  transform: scale(0.9) translate3d(0, 10px, 0);
+  filter: blur(4px);
+  transition:
+    opacity 540ms var(--ease-out),
+    transform 580ms var(--ease-out),
+    filter 540ms var(--ease-out);
+}
+
+.reveal--visible .predictions__icon {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+.reveal--visible .predictions__icon-rotator {
+  animation: jersey-float 5.2s ease-in-out 700ms infinite;
+}
+
+.reveal .match-result__team {
+  opacity: 0;
+  transition:
+    opacity 420ms var(--ease-out) 200ms,
+    transform 440ms var(--ease-out) 200ms;
+}
+
+.reveal .match-result__team--streamers {
+  transform: translate3d(-14px, 0, 0);
+}
+
+.reveal .match-result__team--spirit {
+  transform: translate3d(14px, 0, 0);
+}
+
+.reveal--visible .match-result__team {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal .match-result__option {
+  opacity: 0;
+  transform: translate3d(-14px, 0, 0);
+  transition:
+    opacity 400ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 440ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal--visible .match-result__option {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal--visible .match-result__option:active {
+  transition: transform var(--duration-press) var(--ease-out);
+  transform: scale(0.97);
+}
+
+.reveal .event-row {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 420ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 460ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal--visible .event-row {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Leaderboard: rapid scoreboard cascade */
+.reveal .leaderboard-row {
+  opacity: 0;
+  transform: translate3d(-16px, 0, 0);
+  transition:
+    opacity 380ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 440ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal--visible .leaderboard-row {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Rosters: opposing tactical deal + center VS lock-in */
+.reveal .player-card-slot {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.97);
+  transition:
+    opacity 460ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal--visible .player-card-slot {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal .rosters__vs {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.84);
+  filter: blur(5px);
+  transition:
+    opacity 440ms var(--ease-out) 380ms,
+    transform 480ms var(--ease-out) 380ms,
+    filter 440ms var(--ease-out) 380ms;
+}
+
+.reveal--visible .rosters__vs {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  filter: blur(0);
+}
+
+@media (max-width: 1200px) {
+  .reveal .rosters__vs {
+    transform: scale(0.84);
+  }
+
+  .reveal--visible .rosters__vs {
+    transform: scale(1);
+  }
+}
+
+/* Mechanics: staggered tactical cards + subtle arrow pulse */
+.reveal .mechanic-card {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 460ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal--visible .mechanic-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal--visible .mechanic-card__arrow {
+  animation: arrow-nudge 2.6s ease-in-out 700ms infinite;
+}
+
+/* Giveaway: diagonal wave across 5x2 skins grid + rarity bar draw */
+.reveal .giveaway__actions {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 420ms var(--ease-out) 180ms,
+    transform 460ms var(--ease-out) 180ms;
+}
+
+.reveal--visible .giveaway__actions {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal .skin-card {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.975);
+  transition:
+    opacity 440ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 480ms var(--ease-out) var(--reveal-delay, 0ms),
+    border-color var(--duration-ui) var(--ease-out);
+}
+
+.reveal--visible .skin-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Stream & Socials */
+.reveal .stream__player {
+  opacity: 0;
+  transform: scale(0.985) translate3d(0, 12px, 0);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 540ms var(--ease-out);
+}
+
+.reveal--visible .stream__player {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+.reveal--visible .stream__icon {
+  animation: stream-standby 3.4s ease-in-out 600ms infinite;
+}
+
+.reveal .social-group {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 440ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 480ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal--visible .social-group {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Respect prefers-reduced-motion completely */
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg-image,
+  .hero__team-image--streamers,
+  .hero__team-image--spirit,
+  .hero__title-top,
+  .hero__title-bottom,
+  .hero__title-vs,
+  .hero__subtitle,
+  .hero__actions,
+  .hero__timer,
+  .reveal--visible .predictions__icon-rotator,
+  .reveal--visible .mechanic-card__arrow,
+  .reveal--visible .stream__icon {
+    animation: none !important;
+  }
+
+  .reveal .section__eyebrow,
+  .reveal .section__title,
+  .reveal .section__subtitle,
+  .reveal .predictions__icon,
+  .reveal .match-result__team,
+  .reveal .match-result__option,
+  .reveal .event-row,
+  .reveal .leaderboard-row,
+  .reveal .player-card-slot,
+  .reveal .rosters__vs,
+  .reveal .mechanic-card,
+  .reveal .giveaway__actions,
+  .reveal .skin-card,
+  .reveal .stream__player,
+  .reveal .social-group,
+  .page__divider--reveal {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

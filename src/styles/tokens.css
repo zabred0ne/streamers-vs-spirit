@@ -1,0 +1,49 @@
+:root {
+  /* Palette */
+  --color-bg-page: #0a0d1d;
+  --color-bg-surface-from: #0f1223;
+  --color-bg-surface-to: #15192d;
+  --color-bg-primary: #1e2339;
+  --color-bg-control: #1b2037;
+  --color-bg-control-hover-from: #343b5d;
+  --color-border-primary: #41496b;
+
+  --color-label-primary: #ffffff;
+  --color-label-secondary: #b7bcdb;
+  --color-label-muted: #565b7d;
+  --color-label-dark: #0a0d1d;
+
+  --color-accent-cyan: #13cdff;
+  --color-accent-blue: #0097f5;
+  --color-accent-orange: #ff6b2c;
+  --color-accent-red: #f01a1a;
+  --color-accent-hero-red: #ff2020;
+  --color-accent-vs-red: #ff0000;
+
+  --color-rarity-gold: #ffb803;
+  --color-rarity-red: #ff3f3f;
+  --color-rarity-pink: #ff29e2;
+
+  --color-roster-streamers-border: rgba(254, 122, 74, 0.2);
+  --color-roster-streamers-tag: #feaf4a;
+  --color-roster-spirit-border: rgba(52, 71, 85, 0.7);
+  --color-roster-spirit-tag: #c3cbdb;
+
+  /* Typography */
+  --font-display: 'Druk Text Cyr', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Rouben', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Grand Stylus', cursive;
+
+  /* Layout */
+  --container-wide: 1440px;
+  --container-narrow: 1000px;
+  --section-gap: 128px;
+  --header-height: 88px;
+
+  /* Motion (emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 160ms;
+  --duration-ui: 200ms;
+  --duration-modal: 240ms;
+}

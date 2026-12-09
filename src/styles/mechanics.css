@@ -1,0 +1,99 @@
+/* Mechanics Section */
+.mechanics {
+  gap: 64px;
+}
+
+.mechanics__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mechanic-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 32px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--color-bg-surface-from) 0%, var(--color-bg-surface-to) 100%);
+}
+
+.mechanic-card__media {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.mechanic-card__image-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 46, 9, 0.5))
+    drop-shadow(0 0 24px rgba(255, 46, 9, 0.25))
+    drop-shadow(0 0 48px rgba(255, 46, 9, 0.5));
+}
+
+.mechanic-card__image-wrap--tilted {
+  width: 112.375px;
+  height: 112.375px;
+  left: calc(50% - 4px);
+  top: calc(50% - 1px);
+  transform: translate(-50%, -50%) rotate(5.33deg);
+}
+
+.mechanic-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mechanic-card__condition {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--color-label-primary);
+}
+
+.mechanic-card__arrow {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.mechanic-card__effect {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  color: var(--color-label-secondary);
+}
+
+@media (max-width: 960px) {
+  .mechanics {
+    gap: 40px;
+  }
+
+  .mechanics__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mechanic-card {
+    padding: 36px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mechanic-card__condition,
+  .mechanic-card__effect {
+    font-size: 17px;
+    line-height: 23px;
+  }
+}

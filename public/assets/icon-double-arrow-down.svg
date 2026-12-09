@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="double-arrow-down">
+<path id="Vector 124" d="M4 15L16 27L28 15" stroke-width="2" stroke="url(#paint0_linear_0_5)"/>
+<path id="Vector 125" d="M4 5L16 17L28 5" stroke-width="2" stroke="url(#paint1_linear_0_5)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_5" x1="28" y1="21" x2="4" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F01A1A"/>
+<stop offset="1" stop-color="#FF6B2C"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_5" x1="28" y1="11" x2="4" y2="11" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F01A1A"/>
+<stop offset="1" stop-color="#FF6B2C"/>
+</linearGradient>
+</defs>
+</svg>
