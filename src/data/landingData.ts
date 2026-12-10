@@ -248,7 +248,7 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     highlight: '10\u00A0000',
     suffix: '\u00A0₽ на баланс',
     mobilePrefix: 'Джерси и ',
-    mobileSuffix: '\u00A0₽',
+    mobileSuffix: '\u00A0₽ на баланс',
   },
   {
     place: 2,
@@ -256,7 +256,7 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'coins',
     highlight: '7\u00A0500',
     suffix: '\u00A0₽ на баланс',
-    mobileSuffix: '\u00A0₽',
+    mobileSuffix: '\u00A0₽ на баланс',
   },
   {
     place: 3,
@@ -264,7 +264,7 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'coins',
     highlight: '5\u00A0500',
     suffix: '\u00A0₽ на баланс',
-    mobileSuffix: '\u00A0₽',
+    mobileSuffix: '\u00A0₽ на баланс',
   },
   {
     place: 4,
@@ -272,7 +272,7 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'coins',
     highlight: '4\u00A0500',
     suffix: '\u00A0₽ на баланс',
-    mobileSuffix: '\u00A0₽',
+    mobileSuffix: '\u00A0₽ на баланс',
   },
   {
     place: 5,
@@ -280,7 +280,7 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'coins',
     highlight: '3\u00A0500',
     suffix: '\u00A0₽ на баланс',
-    mobileSuffix: '\u00A0₽',
+    mobileSuffix: '\u00A0₽ на баланс',
   },
   {
     place: 6,
