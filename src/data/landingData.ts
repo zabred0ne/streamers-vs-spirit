@@ -557,17 +557,16 @@ export const SOCIAL_GROUPS: SocialGroupItem[] = [
     title: 'Оставайся на связи с MyCSGO',
     links: [
       { name: 'ВКонтакте MyCSGO', icon: './assets/icon-vk.svg', href: 'https://vk.com' },
-      { name: 'YouTube MyCSGO', icon: './assets/icon-youtube.svg', href: 'https://youtube.com' },
+      { name: 'Instagram MyCSGO', icon: './assets/icon-instagram.svg', href: 'https://instagram.com' },
       { name: 'Telegram MyCSGO', icon: './assets/icon-telegram.svg', href: 'https://t.me' },
     ],
   },
   {
-    id: 'team-spirit',
-    title: 'Оставайся на связи с Team Spirit',
+    id: 'ts-academy',
+    title: 'Оставайся на связи с TS Academy',
     links: [
-      { name: 'ВКонтакте Team Spirit', icon: './assets/icon-vk.svg', href: 'https://vk.com' },
-      { name: 'YouTube Team Spirit', icon: './assets/icon-youtube.svg', href: 'https://youtube.com' },
-      { name: 'Telegram Team Spirit', icon: './assets/icon-telegram.svg', href: 'https://t.me' },
+      { name: 'Сайт TS Academy', icon: './assets/icon-web.svg', href: 'https://teamspirit.gg' },
+      { name: 'Telegram TS Academy', icon: './assets/icon-telegram.svg', href: 'https://t.me' },
     ],
   },
 ];

@@ -34,17 +34,18 @@
 .stream__socials {
   width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  gap: 72px;
+  gap: 32px 72px;
   flex-wrap: wrap;
 }
 
-/* Social Group */
+/* Social Group (inline row matching updated Figma) */
 .social-group {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  justify-content: center;
   gap: 16px;
 }
 
@@ -55,6 +56,7 @@
   line-height: 26px;
   color: var(--color-label-secondary);
   text-align: center;
+  white-space: nowrap;
 }
 
 .social-group__links {
@@ -64,6 +66,7 @@
 }
 
 .social-group__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -71,15 +74,32 @@
   height: 56px;
   padding: 16px;
   background: linear-gradient(180deg, var(--color-bg-surface-from) 0%, var(--color-bg-surface-to) 100%);
-  border: 1px solid transparent;
-  transition:
-    border-color var(--duration-ui) var(--ease-out),
-    transform var(--duration-press) var(--ease-out);
+  isolation: isolate;
+  transition: transform var(--duration-press) var(--ease-out);
+}
+
+.social-group__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-control) 0%,
+    var(--color-bg-control-hover-from) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-ui) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .social-group__link:hover {
-    border-color: rgba(19, 205, 255, 0.45);
+  .social-group__link:hover::before {
+    opacity: 1;
+  }
+
+  .social-group__link:hover .social-group__icon {
+    filter: brightness(0) invert(1);
   }
 }
 
@@ -88,8 +108,11 @@
 }
 
 .social-group__icon {
+  position: relative;
+  z-index: 1;
   width: 24px;
   height: 24px;
+  transition: filter var(--duration-ui) var(--ease-out);
 }
 
 /* Footer Disclaimer */
@@ -124,13 +147,19 @@
   }
 
   .stream__socials {
-    gap: 28px;
+    gap: 24px;
+  }
+
+  .social-group {
+    flex-direction: column;
+    gap: 12px;
   }
 
   .stream__label,
   .social-group__title {
     font-size: 16px;
     line-height: 22px;
+    white-space: normal;
   }
 
   .social-group__link {
