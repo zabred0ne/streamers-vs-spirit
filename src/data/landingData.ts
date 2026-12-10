@@ -38,6 +38,8 @@ export interface LeaderboardEntry {
   prefix?: string;
   highlight: string;
   suffix: string;
+  mobilePrefix?: string;
+  mobileSuffix: string;
 }
 
 export interface PlayerItem {
@@ -244,35 +246,41 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'jersey-coins',
     prefix: 'Джерси Team Spirit и ',
     highlight: '10\u00A0000',
-    suffix: ' коинов на баланс',
+    suffix: '\u00A0₽ на баланс',
+    mobilePrefix: 'Джерси и ',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 2,
     tier: 'silver',
     iconType: 'coins',
     highlight: '7\u00A0500',
-    suffix: ' коинов на баланс',
+    suffix: '\u00A0₽ на баланс',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 3,
     tier: 'bronze',
     iconType: 'coins',
     highlight: '5\u00A0500',
-    suffix: ' коинов на баланс',
+    suffix: '\u00A0₽ на баланс',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 4,
     tier: 'default',
     iconType: 'coins',
     highlight: '4\u00A0500',
-    suffix: ' коинов на баланс',
+    suffix: '\u00A0₽ на баланс',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 5,
     tier: 'default',
     iconType: 'coins',
     highlight: '3\u00A0500',
-    suffix: ' коинов на баланс',
+    suffix: '\u00A0₽ на баланс',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 6,
@@ -280,7 +288,9 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'case-high',
     prefix: 'Бесплатное открытие кейса за ',
     highlight: '2\u00A0500',
-    suffix: ' коинов',
+    suffix: '\u00A0₽',
+    mobilePrefix: 'Бесплатный кейс за ',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 7,
@@ -288,7 +298,9 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'case-high',
     prefix: 'Бесплатное открытие кейса за ',
     highlight: '2\u00A0000',
-    suffix: ' коинов',
+    suffix: '\u00A0₽',
+    mobilePrefix: 'Бесплатный кейс за ',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 8,
@@ -296,7 +308,9 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'case-high',
     prefix: 'Бесплатное открытие кейса за ',
     highlight: '1\u00A0500',
-    suffix: ' коинов',
+    suffix: '\u00A0₽',
+    mobilePrefix: 'Бесплатный кейс за ',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 9,
@@ -304,7 +318,9 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'case-low',
     prefix: 'Бесплатное открытие кейса за ',
     highlight: '1\u00A0000',
-    suffix: ' коинов',
+    suffix: '\u00A0₽',
+    mobilePrefix: 'Бесплатный кейс за ',
+    mobileSuffix: '\u00A0₽',
   },
   {
     place: 10,
@@ -312,7 +328,9 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     iconType: 'case-low',
     prefix: 'Бесплатное открытие кейса за ',
     highlight: '500',
-    suffix: ' коинов',
+    suffix: '\u00A0₽',
+    mobilePrefix: 'Бесплатный кейс за ',
+    mobileSuffix: '\u00A0₽',
   },
 ];
 

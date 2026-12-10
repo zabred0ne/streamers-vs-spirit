@@ -153,6 +153,10 @@
   color: var(--color-label-secondary);
 }
 
+.leaderboard-row__reward-mobile {
+  display: none;
+}
+
 /* Filled Leaderboard Player Pill (Leaderboard Filled state) */
 .leaderboard-row__player {
   display: inline-flex;
@@ -215,89 +219,113 @@
   }
 
   .leaderboard-row {
-    position: relative;
-    min-height: 64px;
-    padding: 8px 20px 8px 32px;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 10px 0 0;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .leaderboard-row__leading {
-    gap: 12px;
-    flex: 1 1 220px;
+    gap: 10px;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .leaderboard-row__place {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 32px;
-    z-index: 2;
+    height: 48px;
   }
 
   .leaderboard-row__place-body {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 48px;
     font-size: 18px;
     line-height: 24px;
     letter-spacing: 1.8px;
   }
 
   .leaderboard-row__place-end {
-    width: 7px;
-    height: 32px;
+    width: 10px;
+    height: 48px;
   }
 
   .leaderboard-row__reward-icon {
-    width: 48px;
-    height: 48px;
+    width: 32px;
+    height: 32px;
   }
 
   .leaderboard-row__jersey-wrap {
-    left: -4.47px;
-    top: -0.77px;
-    width: 50.658px;
-    height: 50.658px;
+    left: -2.98px;
+    top: -0.51px;
+    width: 33.772px;
+    height: 33.772px;
   }
 
   .leaderboard-row__jersey-frame {
-    width: 46.689px;
-    height: 46.689px;
+    width: 31.126px;
+    height: 31.126px;
   }
 
   .leaderboard-row__coin-badge {
-    left: 22.34px;
-    top: 26.48px;
-    width: 23.172px;
-    height: 23.172px;
+    left: 14.9px;
+    top: 17.66px;
+    width: 15.448px;
+    height: 15.448px;
   }
 
   .leaderboard-row__coin-solo {
-    left: 5px;
-    top: 5px;
-    width: 38px;
-    height: 38px;
+    left: 2px;
+    top: 2px;
+    width: 28px;
+    height: 28px;
   }
 
   .leaderboard-row__case-img {
-    width: 48px;
-    height: 48px;
+    width: 32px;
+    height: 32px;
   }
 
   .leaderboard-row__reward-text {
+    flex: 1 1 0;
+    min-width: 0;
     font-size: 16px;
     line-height: 22px;
     text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .leaderboard-row__reward-desktop {
+    display: none;
+  }
+
+  .leaderboard-row__reward-mobile {
+    display: inline;
   }
 
   .leaderboard-row__player {
-    margin-left: -20px;
-    margin-bottom: 4px;
-    padding: 4px 10px 4px 4px;
+    margin: 0;
+    padding: 3px 10px 3px 3px;
+    gap: 6px;
+  }
+
+  .leaderboard-row__avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .leaderboard-row__avatar-img {
+    inset: -4.55%;
+    width: 24px;
+    height: 24px;
   }
 
   .leaderboard-row__nickname {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 22px;
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

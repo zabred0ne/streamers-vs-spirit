@@ -162,9 +162,16 @@ export function LeaderboardSection({ isFilled }: LeaderboardSectionProps) {
                 <RewardIcon type={entry.iconType} />
 
                 <p className="leaderboard-row__reward-text">
-                  {entry.prefix ?? ''}
-                  <span className="leaderboard-row__reward-accent">{entry.highlight}</span>
-                  {entry.suffix}
+                  <span className="leaderboard-row__reward-desktop">
+                    {entry.prefix ?? ''}
+                    <span className="leaderboard-row__reward-accent">{entry.highlight}</span>
+                    {entry.suffix}
+                  </span>
+                  <span className="leaderboard-row__reward-mobile">
+                    {entry.mobilePrefix ?? ''}
+                    <span className="leaderboard-row__reward-accent">{entry.highlight}</span>
+                    {entry.mobileSuffix}
+                  </span>
                 </p>
               </div>
 
