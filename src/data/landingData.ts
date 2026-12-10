@@ -2,7 +2,16 @@ export interface NavItem {
   id: string;
   label: string;
   href: string;
+  isLiveBadge?: boolean;
 }
+
+export interface LeaderboardPlayer {
+  nickname: string;
+  avatar: string;
+}
+
+export const DEFAULT_DEMO_USER = 'zabredun';
+export const DEFAULT_SAVED_PREDICTION_CODE = 'P-80592';
 
 export interface MatchScoreOption {
   id: '2:0' | '2:1' | '1:2' | '0:2';
@@ -75,6 +84,15 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'mechanics', label: 'Усложнения', href: '#mechanics' },
   { id: 'giveaway', label: 'Розыгрыш', href: '#giveaway' },
   { id: 'stream', label: 'Трансляция', href: '#stream' },
+];
+
+export const NAV_ITEMS_LIVE: NavItem[] = [
+  { id: 'stream', label: 'Трансляция', href: '#stream', isLiveBadge: true },
+  { id: 'predictions', label: 'Предсказания', href: '#predictions' },
+  { id: 'leaderboard', label: 'Таблица лидеров', href: '#leaderboard' },
+  { id: 'rosters', label: 'Составы', href: '#rosters' },
+  { id: 'mechanics', label: 'Усложнения', href: '#mechanics' },
+  { id: 'giveaway', label: 'Розыгрыш', href: '#giveaway' },
 ];
 
 export const MAP_TABS: { id: MapId; label: string }[] = [
@@ -297,6 +315,47 @@ export const LEADERBOARD_ENTRIES: LeaderboardEntry[] = [
     suffix: ' коинов',
   },
 ];
+
+const LEADERBOARD_PLAYERS_BASE: LeaderboardPlayer[] = [
+  { nickname: 'EcZo', avatar: './assets/avatar-lb-1.png' },
+  { nickname: 'zabredun', avatar: './assets/avatar-lb-2.png' },
+  { nickname: 'Archangel', avatar: './assets/avatar-lb-3.png' },
+  { nickname: 'reverend', avatar: './assets/avatar-lb-4.png' },
+  { nickname: 'xX_No-Life_Xx', avatar: './assets/avatar-lb-5.png' },
+  { nickname: '146', avatar: './assets/avatar-lb-6.png' },
+  { nickname: 'WhoAmI', avatar: './assets/avatar-lb-7.png' },
+  { nickname: 'Johnny Silverhand', avatar: './assets/avatar-lb-8.png' },
+  { nickname: 'ASTRA-LOVE', avatar: './assets/avatar-lb-9.png' },
+  { nickname: 'n1ce', avatar: './assets/avatar-lb-10.png' },
+];
+
+export const LEADERBOARD_PLAYERS_BY_MAP: Record<MapId, LeaderboardPlayer[]> = {
+  'map-1': LEADERBOARD_PLAYERS_BASE,
+  'map-2': [
+    LEADERBOARD_PLAYERS_BASE[1],
+    LEADERBOARD_PLAYERS_BASE[2],
+    LEADERBOARD_PLAYERS_BASE[0],
+    LEADERBOARD_PLAYERS_BASE[4],
+    LEADERBOARD_PLAYERS_BASE[3],
+    LEADERBOARD_PLAYERS_BASE[7],
+    LEADERBOARD_PLAYERS_BASE[5],
+    LEADERBOARD_PLAYERS_BASE[8],
+    LEADERBOARD_PLAYERS_BASE[6],
+    LEADERBOARD_PLAYERS_BASE[9],
+  ],
+  'map-3': [
+    LEADERBOARD_PLAYERS_BASE[2],
+    LEADERBOARD_PLAYERS_BASE[0],
+    LEADERBOARD_PLAYERS_BASE[3],
+    LEADERBOARD_PLAYERS_BASE[1],
+    LEADERBOARD_PLAYERS_BASE[7],
+    LEADERBOARD_PLAYERS_BASE[6],
+    LEADERBOARD_PLAYERS_BASE[4],
+    LEADERBOARD_PLAYERS_BASE[9],
+    LEADERBOARD_PLAYERS_BASE[5],
+    LEADERBOARD_PLAYERS_BASE[8],
+  ],
+};
 
 export const STREAMERS_ROSTER: PlayerItem[] = [
   {

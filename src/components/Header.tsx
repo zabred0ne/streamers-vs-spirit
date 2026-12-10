@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
-import { NAV_ITEMS } from '../data/landingData';
+import { NAV_ITEMS, NAV_ITEMS_LIVE } from '../data/landingData';
 
 interface HeaderProps {
   gleamUser: string | null;
+  isLive: boolean;
   onOpenAuth: () => void;
+  onLogout: () => void;
 }
 
-export function Header({ gleamUser, onOpenAuth }: HeaderProps) {
+export function Header({ gleamUser, isLive, onOpenAuth, onLogout }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navItems = isLive ? NAV_ITEMS_LIVE : NAV_ITEMS;
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -48,32 +52,91 @@ export function Header({ gleamUser, onOpenAuth }: HeaderProps) {
         </a>
 
         <nav className="site-header__nav" aria-label="Основная навигация">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.id} href={item.href} className="site-header__nav-link">
-              {item.label}
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className={`site-header__nav-link${
+                item.isLiveBadge ? ' site-header__nav-link--live' : ''
+              }`}
+            >
+              <span>{item.label}</span>
+              {item.isLiveBadge && (
+                <span className="site-header__live-badge" translate="no">
+                  <img
+                    src="./assets/icon-live-dot.svg"
+                    alt=""
+                    width={6}
+                    height={6}
+                    aria-hidden="true"
+                    className="site-header__live-dot"
+                  />
+                  <span className="site-header__live-text">LIVE</span>
+                </span>
+              )}
             </a>
           ))}
         </nav>
 
         <div className="site-header__actions">
-          <button
-            type="button"
-            className="site-header__auth"
-            onClick={onOpenAuth}
-            aria-label={gleamUser ? `Профиль Gleam: ${gleamUser}` : 'Войти через Gleam'}
-          >
-            <img
-              src="./assets/icon-gleam.svg"
-              alt=""
-              width={24}
-              height={24}
-              aria-hidden="true"
-              className="site-header__auth-icon"
-            />
-            <span className="site-header__auth-text">
-              {gleamUser ?? 'Войти через Gleam'}
-            </span>
-          </button>
+          {gleamUser ? (
+            <div className="site-header__user">
+              <button
+                type="button"
+                className="site-header__profile"
+                onClick={onOpenAuth}
+                aria-label={`Профиль Gleam: ${gleamUser}`}
+              >
+                <img
+                  src="./assets/avatar-user.png"
+                  alt=""
+                  width={24}
+                  height={24}
+                  aria-hidden="true"
+                  className="site-header__avatar"
+                />
+                <span className="site-header__username" translate="no">
+                  {gleamUser}
+                </span>
+              </button>
+
+              <span className="site-header__user-divider" aria-hidden="true" />
+
+              <button
+                type="button"
+                className="site-header__logout"
+                onClick={onLogout}
+                aria-label="Выйти из Gleam"
+                title="Выйти"
+              >
+                <img
+                  src="./assets/icon-logout.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                  aria-hidden="true"
+                  className="site-header__logout-icon"
+                />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="site-header__auth"
+              onClick={onOpenAuth}
+              aria-label="Войти через Gleam"
+            >
+              <img
+                src="./assets/icon-gleam.svg"
+                alt=""
+                width={24}
+                height={24}
+                aria-hidden="true"
+                className="site-header__auth-icon"
+              />
+              <span className="site-header__auth-text">Войти через Gleam</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -90,7 +153,12 @@ export function Header({ gleamUser, onOpenAuth }: HeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="site-header__mobile-drawer" role="dialog" aria-modal="true" aria-label="Навигация">
+        <div
+          className="site-header__mobile-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Навигация"
+        >
           <button
             type="button"
             className="site-header__mobile-close"
@@ -99,14 +167,27 @@ export function Header({ gleamUser, onOpenAuth }: HeaderProps) {
           >
             ×
           </button>
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
               className="site-header__mobile-link"
               onClick={() => setMobileMenuOpen(false)}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {item.isLiveBadge && (
+                <span className="site-header__live-badge" translate="no">
+                  <img
+                    src="./assets/icon-live-dot.svg"
+                    alt=""
+                    width={6}
+                    height={6}
+                    aria-hidden="true"
+                    className="site-header__live-dot"
+                  />
+                  <span className="site-header__live-text">LIVE</span>
+                </span>
+              )}
             </a>
           ))}
         </div>

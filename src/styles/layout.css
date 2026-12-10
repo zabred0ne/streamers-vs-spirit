@@ -491,6 +491,191 @@
   transform: translate(-50%, 0) scale(1);
 }
 
+/* Discreet Floating State Preview Switcher (for reviewing all Figma states) */
+.state-switcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.state-switcher__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background-color: rgba(15, 18, 35, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(183, 188, 219, 0.2);
+  color: var(--color-label-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition:
+    color var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .state-switcher__trigger:hover,
+  .state-switcher__trigger--open {
+    color: var(--color-label-primary);
+    border-color: rgba(19, 205, 255, 0.45);
+  }
+}
+
+.state-switcher__trigger:active {
+  transform: scale(0.96);
+}
+
+.state-switcher__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-accent-cyan);
+  box-shadow: 0 0 8px rgba(19, 205, 255, 0.7);
+}
+
+.state-switcher__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background-color: var(--color-accent-cyan);
+  color: var(--color-label-dark);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.state-switcher__panel {
+  width: 248px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: rgba(15, 18, 35, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(183, 188, 219, 0.18);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.state-switcher__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(183, 188, 219, 0.12);
+}
+
+.state-switcher__title {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-label-secondary);
+}
+
+.state-switcher__reset {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-accent-cyan);
+  transition: opacity var(--duration-ui) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .state-switcher__reset:hover {
+    opacity: 0.8;
+  }
+}
+
+.state-switcher__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.state-switcher__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: var(--color-label-secondary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  transition:
+    background-color var(--duration-ui) var(--ease-out),
+    color var(--duration-ui) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .state-switcher__item:hover {
+    background-color: rgba(41, 48, 76, 0.55);
+    color: var(--color-label-primary);
+  }
+}
+
+.state-switcher__item--on {
+  color: var(--color-label-primary);
+}
+
+.state-switcher__track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background-color: #29304c;
+  flex-shrink: 0;
+  transition: background-color var(--duration-ui) var(--ease-out);
+}
+
+.state-switcher__item--on .state-switcher__track {
+  background-color: var(--color-accent-cyan);
+}
+
+.state-switcher__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-label-primary);
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+
+.state-switcher__item--on .state-switcher__thumb {
+  transform: translateX(14px);
+  background-color: var(--color-label-dark);
+}
+
+@media print {
+  .state-switcher {
+    display: none;
+  }
+}
+
 /* Responsive typography & flow */
 @media (max-width: 1024px) {
   .page__main {

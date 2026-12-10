@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import {
   LEADERBOARD_ENTRIES,
+  LEADERBOARD_PLAYERS_BY_MAP,
   type LeaderboardEntry,
   type MapId,
 } from '../data/landingData';
@@ -75,11 +76,17 @@ function RewardIcon({ type }: { type: LeaderboardEntry['iconType'] }) {
   );
 }
 
-export function LeaderboardSection() {
+interface LeaderboardSectionProps {
+  isFilled: boolean;
+}
+
+export function LeaderboardSection({ isFilled }: LeaderboardSectionProps) {
   const [activeMap, setActiveMap] = useState<MapId>('map-1');
   const [hasSwitchedMap, setHasSwitchedMap] = useState(false);
   const headerReveal = useReveal<HTMLDivElement>();
   const listReveal = useReveal<HTMLOListElement>({ threshold: 0.08 });
+
+  const players = LEADERBOARD_PLAYERS_BY_MAP[activeMap];
 
   const handleMapChange = (nextMap: MapId) => {
     setActiveMap(nextMap);
@@ -126,39 +133,65 @@ export function LeaderboardSection() {
         role="tabpanel"
         aria-label={`Награды таблицы лидеров (${activeMap})`}
       >
-        {LEADERBOARD_ENTRIES.map((entry, index) => (
-          <li
-            key={entry.place}
-            className="leaderboard-row"
-            style={{ '--reveal-delay': `${index * 36}ms` } as CSSProperties}
-          >
-            <div className="leaderboard-row__leading">
-              <div
-                className={`leaderboard-row__place${
-                  entry.tier !== 'default' ? ` leaderboard-row__place--${entry.tier}` : ''
-                }`}
-              >
-                <span className="leaderboard-row__place-body">{entry.place}</span>
-                <img
-                  src={PLACE_END_BY_TIER[entry.tier]}
-                  alt=""
-                  width={16}
-                  height={74}
-                  aria-hidden="true"
-                  className="leaderboard-row__place-end"
-                />
+        {LEADERBOARD_ENTRIES.map((entry, index) => {
+          const player = isFilled ? players[index] : undefined;
+
+          return (
+            <li
+              key={entry.place}
+              className="leaderboard-row"
+              style={{ '--reveal-delay': `${index * 36}ms` } as CSSProperties}
+            >
+              <div className="leaderboard-row__leading">
+                <div
+                  className={`leaderboard-row__place${
+                    entry.tier !== 'default' ? ` leaderboard-row__place--${entry.tier}` : ''
+                  }`}
+                >
+                  <span className="leaderboard-row__place-body">{entry.place}</span>
+                  <img
+                    src={PLACE_END_BY_TIER[entry.tier]}
+                    alt=""
+                    width={16}
+                    height={74}
+                    aria-hidden="true"
+                    className="leaderboard-row__place-end"
+                  />
+                </div>
+
+                <RewardIcon type={entry.iconType} />
+
+                <p className="leaderboard-row__reward-text">
+                  {entry.prefix ?? ''}
+                  <span className="leaderboard-row__reward-accent">{entry.highlight}</span>
+                  {entry.suffix}
+                </p>
               </div>
 
-              <RewardIcon type={entry.iconType} />
-
-              <p className="leaderboard-row__reward-text">
-                {entry.prefix ?? ''}
-                <span className="leaderboard-row__reward-accent">{entry.highlight}</span>
-                {entry.suffix}
-              </p>
-            </div>
-          </li>
-        ))}
+              {player && (
+                <div
+                  className={`leaderboard-row__player${
+                    entry.tier !== 'default' ? ` leaderboard-row__player--${entry.tier}` : ''
+                  }`}
+                >
+                  <span className="leaderboard-row__avatar" aria-hidden="true">
+                    <img
+                      src={player.avatar}
+                      alt=""
+                      width={26}
+                      height={26}
+                      loading="lazy"
+                      className="leaderboard-row__avatar-img"
+                    />
+                  </span>
+                  <span className="leaderboard-row__nickname" translate="no">
+                    {player.nickname}
+                  </span>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

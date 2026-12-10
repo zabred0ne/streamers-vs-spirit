@@ -7,11 +7,26 @@ import { LeaderboardSection } from './components/LeaderboardSection';
 import { MechanicsSection } from './components/MechanicsSection';
 import { PredictionsSection } from './components/PredictionsSection';
 import { RostersSection } from './components/RostersSection';
+import { StateSwitcher } from './components/StateSwitcher';
 import { StreamSection } from './components/StreamSection';
+import {
+  DEFAULT_DEMO_USER,
+  DEFAULT_SAVED_PREDICTION_CODE,
+} from './data/landingData';
 import { useReveal } from './hooks/useReveal';
 
+function readInitialQueryFlag(param: string): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  const value = params.get(param);
+  return value === '1' || value === 'true';
+}
+
 function SectionDivider() {
-  const { ref, isVisible } = useReveal<HTMLDivElement>({ threshold: 0.5, rootMargin: '0px 0px -24px 0px' });
+  const { ref, isVisible } = useReveal<HTMLDivElement>({
+    threshold: 0.5,
+    rootMargin: '0px 0px -24px 0px',
+  });
   return (
     <div
       ref={ref}
@@ -23,7 +38,16 @@ function SectionDivider() {
 
 export function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [gleamUser, setGleamUser] = useState<string | null>(null);
+  const [gleamUser, setGleamUser] = useState<string | null>(() =>
+    readInitialQueryFlag('auth') ? DEFAULT_DEMO_USER : null,
+  );
+  const [isLive, setIsLive] = useState<boolean>(() => readInitialQueryFlag('live'));
+  const [savedCode, setSavedCode] = useState<string | null>(() =>
+    readInitialQueryFlag('saved') ? DEFAULT_SAVED_PREDICTION_CODE : null,
+  );
+  const [isLeaderboardFilled, setIsLeaderboardFilled] = useState<boolean>(() =>
+    readInitialQueryFlag('filled'),
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -53,22 +77,43 @@ export function App() {
     [showToast],
   );
 
+  const handleLogout = useCallback(() => {
+    setGleamUser(null);
+    showToast('Вы вышли из аккаунта Gleam');
+  }, [showToast]);
+
   return (
     <div className="page">
       <a href="#main-content" className="skip-link">
         Перейти к основному содержанию
       </a>
 
-      <Header gleamUser={gleamUser} onOpenAuth={() => setAuthModalOpen(true)} />
+      <Header
+        gleamUser={gleamUser}
+        isLive={isLive}
+        onOpenAuth={() => setAuthModalOpen(true)}
+        onLogout={handleLogout}
+      />
 
-      <Hero />
+      <Hero isLive={isLive} />
 
       <main id="main-content" className="page__main">
-        <PredictionsSection onNotify={showToast} />
+        {isLive && (
+          <>
+            <StreamSection key="stream-live-top" />
+            <SectionDivider />
+          </>
+        )}
+
+        <PredictionsSection
+          savedCode={savedCode}
+          onSavedCodeChange={setSavedCode}
+          onNotify={showToast}
+        />
 
         <SectionDivider />
 
-        <LeaderboardSection />
+        <LeaderboardSection isFilled={isLeaderboardFilled} />
 
         <SectionDivider />
 
@@ -85,9 +130,12 @@ export function App() {
           onNotify={showToast}
         />
 
-        <SectionDivider />
-
-        <StreamSection />
+        {!isLive && (
+          <>
+            <SectionDivider />
+            <StreamSection key="stream-default-bottom" />
+          </>
+        )}
 
         <footer className="site-footer">
           <p className="site-footer__text">
@@ -104,6 +152,27 @@ export function App() {
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         onAuthenticated={handleAuthenticated}
+      />
+
+      <StateSwitcher
+        isLoggedIn={Boolean(gleamUser)}
+        isLive={isLive}
+        isPredictionSaved={Boolean(savedCode)}
+        isLeaderboardFilled={isLeaderboardFilled}
+        onToggleLoggedIn={() =>
+          setGleamUser((current) => (current ? null : DEFAULT_DEMO_USER))
+        }
+        onToggleLive={() => setIsLive((current) => !current)}
+        onTogglePredictionSaved={() =>
+          setSavedCode((current) => (current ? null : DEFAULT_SAVED_PREDICTION_CODE))
+        }
+        onToggleLeaderboardFilled={() => setIsLeaderboardFilled((current) => !current)}
+        onResetAll={() => {
+          setGleamUser(null);
+          setIsLive(false);
+          setSavedCode(null);
+          setIsLeaderboardFilled(false);
+        }}
       />
 
       <div

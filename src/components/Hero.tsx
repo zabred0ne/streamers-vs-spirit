@@ -16,16 +16,21 @@ function formatCountdown(targetMs: number): string {
   return `${pad(days)}:${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
 
-export function Hero() {
+interface HeroProps {
+  isLive: boolean;
+}
+
+export function Hero({ isLive }: HeroProps) {
   const [countdown, setCountdown] = useState<string>(() => formatCountdown(TARGET_TIMESTAMP));
 
   useEffect(() => {
+    if (isLive) return;
     const timer = window.setInterval(() => {
       setCountdown(formatCountdown(TARGET_TIMESTAMP));
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isLive]);
 
   return (
     <section id="top" className="hero" aria-label="Шоу-матч Стримеры против Киберспортсменов">
@@ -99,10 +104,19 @@ export function Hero() {
           </ActionButton>
         </div>
 
-        <div className="hero__timer" aria-label="Обратный отсчёт до начала матча">
-          <time className="hero__timer-value" dateTime="2026-12-20T18:00:00+03:00">
-            {countdown}
-          </time>
+        <div
+          className="hero__timer"
+          aria-label={isLive ? 'Трансляция идёт в прямом эфире' : 'Обратный отсчёт до начала матча'}
+        >
+          {isLive ? (
+            <p className="hero__timer-value hero__timer-value--live" translate="no">
+              LIVE
+            </p>
+          ) : (
+            <time className="hero__timer-value" dateTime="2026-12-20T18:00:00+03:00">
+              {countdown}
+            </time>
+          )}
           <p className="hero__timer-date">20 декабря, воскресенье, 18:00 МСК</p>
         </div>
       </div>

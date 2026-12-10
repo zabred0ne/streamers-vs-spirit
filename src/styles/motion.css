@@ -127,6 +127,53 @@
   animation: panel-switch-in 240ms var(--ease-out) both;
 }
 
+/* New state transitions: LIVE dot pulse, Saved prediction card, Leaderboard player pill */
+@keyframes live-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes prediction-saved-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes player-pill-in {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.site-header__live-dot {
+  animation: live-dot-pulse 1.8s ease-in-out infinite;
+}
+
+.prediction-saved {
+  animation: prediction-saved-in 280ms var(--ease-out) both;
+}
+
+.leaderboard-row__player {
+  animation: player-pill-in 260ms var(--ease-out) both;
+}
+
 /* 3. Subtle trophy levitation & tactical arrow cues */
 @keyframes jersey-float {
   0%,
@@ -427,7 +474,10 @@
   .hero__timer,
   .reveal--visible .predictions__icon-rotator,
   .reveal--visible .mechanic-card__arrow,
-  .reveal--visible .stream__icon {
+  .reveal--visible .stream__icon,
+  .site-header__live-dot,
+  .prediction-saved,
+  .leaderboard-row__player {
     animation: none !important;
   }
 

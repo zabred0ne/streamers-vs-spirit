@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import {
+  DEFAULT_SAVED_PREDICTION_CODE,
   MAP_EVENTS_BY_MAP,
   MATCH_SCORE_OPTIONS,
   type MapId,
@@ -12,6 +13,8 @@ import { Tabs } from './Tabs';
 type EventPick = 'less' | 'more';
 
 interface PredictionsSectionProps {
+  savedCode: string | null;
+  onSavedCodeChange: (code: string | null) => void;
   onNotify: (message: string) => void;
 }
 
@@ -27,7 +30,11 @@ const INITIAL_PICKS: Record<MapId, Record<string, EventPick>> = {
 const MATCH_DELAYS = [180, 225, 265, 300];
 const EVENT_DELAYS = [60, 110, 155, 195, 230];
 
-export function PredictionsSection({ onNotify }: PredictionsSectionProps) {
+export function PredictionsSection({
+  savedCode,
+  onSavedCodeChange,
+  onNotify,
+}: PredictionsSectionProps) {
   const [selectedScore, setSelectedScore] = useState<MatchScoreOption['id'] | null>(null);
   const [activeMap, setActiveMap] = useState<MapId>('map-1');
   const [hasSwitchedMap, setHasSwitchedMap] = useState(false);
@@ -72,8 +79,20 @@ export function PredictionsSection({ onNotify }: PredictionsSectionProps) {
       return;
     }
 
+    const code = savedCode ?? DEFAULT_SAVED_PREDICTION_CODE;
+    onSavedCodeChange(code);
     const scoreSummary = selectedScore ? `счёт ${selectedScore}` : 'без счёта матча';
-    onNotify(`Прогноз сохранён: ${scoreSummary}, выбрано событий — ${totalEventPicks}`);
+    onNotify(`Прогноз сохранён (${code}): ${scoreSummary}, событий — ${totalEventPicks}`);
+  };
+
+  const handleCopyCode = async () => {
+    if (!savedCode) return;
+    try {
+      await navigator.clipboard.writeText(savedCode);
+      onNotify(`Код ${savedCode} скопирован в буфер обмена`);
+    } catch {
+      onNotify(`Код прогноза: ${savedCode}`);
+    }
   };
 
   return (
@@ -239,6 +258,35 @@ export function PredictionsSection({ onNotify }: PredictionsSectionProps) {
         <ActionButton variant="primary" onClick={handleSave}>
           сохранить прогноз
         </ActionButton>
+
+        {savedCode && (
+          <div className="prediction-saved" role="status" aria-live="polite">
+            <button
+              type="button"
+              className="prediction-saved__code-btn"
+              onClick={handleCopyCode}
+              aria-label={`Скопировать код прогноза ${savedCode}`}
+            >
+              <span className="prediction-saved__code" translate="no">
+                {savedCode}
+              </span>
+              <span className="prediction-saved__copy-icon" aria-hidden="true">
+                <img
+                  src="./assets/icon-copy.svg"
+                  alt=""
+                  width={48}
+                  height={47}
+                  className="prediction-saved__copy-img"
+                />
+              </span>
+            </button>
+
+            <p className="prediction-saved__text">
+              Задание в <span translate="no">Gleam</span> засчитается автоматически. Если через пару
+              минут оно не отмечено, вставь этот номер в поле задания.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
