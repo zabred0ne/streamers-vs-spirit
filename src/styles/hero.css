@@ -746,16 +746,15 @@
     height: 20px;
   }
 
-  .site-header__auth {
-    display: none;
-  }
-
-  .site-header__username {
+  .site-header__auth,
+  .site-header__username,
+  .site-header__user .site-header__user-divider,
+  .site-header__user .site-header__logout {
     display: none;
   }
 
   .site-header__user {
-    gap: 12px;
+    gap: 0;
   }
 
   .hero {
