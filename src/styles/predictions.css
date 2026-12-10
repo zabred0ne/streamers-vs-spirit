@@ -345,6 +345,10 @@
   color: var(--color-label-primary);
 }
 
+.event-row__label-mobile {
+  display: none;
+}
+
 .event-row__odds {
   font-weight: 500;
   color: var(--color-label-secondary);
@@ -452,72 +456,113 @@
 /* Responsive Predictions */
 @media (max-width: 1180px) {
   .event-row {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 16px;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    background: none;
+    min-height: 0;
   }
 
   .event-row__title {
+    grid-column: 1 / -1;
+    order: -1;
     position: static;
     transform: none;
     white-space: normal;
-    order: -1;
+    padding: 16px 12px;
+    background: linear-gradient(180deg, var(--color-bg-surface-from) 0%, var(--color-bg-surface-to) 100%);
   }
 
   .event-row__choice,
   .event-row__choice--active-less,
   .event-row__choice--active-more {
     width: 100%;
-    height: 60px;
+    height: 54px;
   }
 
   .event-row__choice--less .event-row__surface,
   .event-row__choice--more .event-row__surface {
     padding-inline: 14px;
     clip-path: none;
-    font-size: 15px;
-    letter-spacing: 1px;
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 768px) {
+  .predictions {
+    gap: 42px;
+  }
+
+  .predictions__top {
+    gap: 42px;
+  }
+
+  .predictions__icon {
+    width: 117px;
+    height: 117px;
+  }
+
+  .predictions__icon-rotator {
+    left: -6.88px;
+    top: -1.99px;
+    width: 123.851px;
+    height: 123.851px;
+  }
+
+  .predictions__icon-frame {
+    width: 114.147px;
+    height: 114.147px;
+    filter: drop-shadow(0 0 24px rgba(19, 205, 255, 0.35))
+      drop-shadow(0 0 48px rgba(19, 205, 255, 0.2));
+  }
+
   .match-result {
     flex-direction: column;
     gap: 16px;
+    width: 100%;
+  }
+
+  .match-result__team {
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 1.4px;
   }
 
   .match-result__options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     width: 100%;
-    max-width: 420px;
   }
 
   .match-result__option {
     margin-right: 0;
     width: 100%;
-    height: 64px;
+    height: 52px;
   }
 
   .match-result__surface {
     clip-path: none;
+    padding: 16px;
   }
-}
 
-@media (max-width: 640px) {
-  .predictions {
-    gap: 40px;
+  .match-result__score {
+    font-size: 20px;
+    line-height: 20px;
+    letter-spacing: 2px;
+  }
+
+  .match-result__odds {
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: 1.8px;
   }
 
   .map-events {
-    gap: 28px;
+    gap: 32px;
   }
 
-  .map-events__hint {
-    font-size: 16px;
-    line-height: 22px;
+  .map-events__list {
+    gap: 16px;
   }
 
   .event-row__title {
@@ -525,8 +570,37 @@
     line-height: 22px;
   }
 
+  .event-row__choice,
+  .event-row__choice--active-less,
+  .event-row__choice--active-more {
+    height: 50px;
+  }
+
+  .event-row__choice--less .event-row__surface,
+  .event-row__choice--more .event-row__surface {
+    padding: 16px 10px;
+    font-size: 16px;
+    line-height: 18px;
+    letter-spacing: 1.6px;
+  }
+
+  .event-row__label-desktop {
+    display: none;
+  }
+
+  .event-row__label-mobile {
+    display: inline;
+  }
+
+  .map-events__hint {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
   .prediction-saved {
-    padding: 20px 20px;
+    width: 100%;
+    padding: 20px;
   }
 
   .prediction-saved__code {

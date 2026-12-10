@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from 'react';
 import {
   SPIRIT_ROSTER,
   STREAMERS_ROSTER,
@@ -177,9 +184,40 @@ function PlayerCard({ player, revealDelay }: { player: PlayerItem; revealDelay: 
   );
 }
 
+type RosterTeamTab = 'streamers' | 'spirit';
+
 export function RostersSection() {
+  const [mobileTeam, setMobileTeam] = useState<RosterTeamTab>('streamers');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselTrackRef = useRef<HTMLDivElement | null>(null);
+
   const headerReveal = useReveal<HTMLDivElement>();
-  const gridReveal = useReveal<HTMLDivElement>({ threshold: 0.1 });
+  const gridReveal = useReveal<HTMLDivElement>({ threshold: 0.08 });
+
+  const mobilePlayers = mobileTeam === 'streamers' ? STREAMERS_ROSTER : SPIRIT_ROSTER;
+
+  const handleTeamSwitch = (nextTeam: RosterTeamTab) => {
+    setMobileTeam(nextTeam);
+    setActiveSlide(0);
+    if (carouselTrackRef.current) {
+      carouselTrackRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const track = carouselTrackRef.current;
+    if (!track || track.clientWidth === 0) return;
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    const clamped = Math.max(0, Math.min(mobilePlayers.length - 1, index));
+    setActiveSlide(clamped);
+  };
+
+  const handleDotClick = (index: number) => {
+    const track = carouselTrackRef.current;
+    setActiveSlide(index);
+    if (!track) return;
+    track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
+  };
 
   return (
     <section id="rosters" className="section rosters" aria-labelledby="rosters-heading">
@@ -195,6 +233,68 @@ export function RostersSection() {
         </h2>
       </div>
 
+      {/* Mobile Team Tabs (visible <= 768px) */}
+      <div className="rosters__mobile-tabs tabs tabs--split" role="tablist" aria-label="Выбор команды">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileTeam === 'streamers'}
+          className={`tabs__item${mobileTeam === 'streamers' ? ' tabs__item--active' : ''}`}
+          onClick={() => handleTeamSwitch('streamers')}
+        >
+          стримеры
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileTeam === 'spirit'}
+          className={`tabs__item${mobileTeam === 'spirit' ? ' tabs__item--active' : ''}`}
+          onClick={() => handleTeamSwitch('spirit')}
+        >
+          <span translate="no">team spirit</span>
+        </button>
+      </div>
+
+      {/* Mobile Swipeable Carousel (visible <= 768px) */}
+      <div
+        className="rosters__mobile-carousel"
+        role="tabpanel"
+        aria-label={mobileTeam === 'streamers' ? 'Состав команды стримеров' : 'Состав Team Spirit Academy'}
+      >
+        <div
+          ref={carouselTrackRef}
+          className="rosters__mobile-track"
+          onScroll={handleCarouselScroll}
+        >
+          {mobilePlayers.map((player) => (
+            <div key={player.id} className="rosters__mobile-slide">
+              <PlayerCard player={player} revealDelay={0} />
+            </div>
+          ))}
+        </div>
+
+        <div className="carousel-dots" role="tablist" aria-label="Выбор игрока">
+          {mobilePlayers.map((player, index) => (
+            <button
+              key={player.id}
+              type="button"
+              role="tab"
+              aria-selected={activeSlide === index}
+              aria-label={`Игрок ${index + 1}: ${player.name}`}
+              className={`carousel-dots__dot${
+                activeSlide === index
+                  ? mobileTeam === 'streamers'
+                    ? ' carousel-dots__dot--active-orange'
+                    : ' carousel-dots__dot--active-cyan'
+                  : ''
+              }`}
+              onClick={() => handleDotClick(index)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop & Tablet Full 2x5 Grid (visible > 768px) */}
       <div
         ref={gridReveal.ref}
         className={`rosters__grid reveal${gridReveal.isVisible ? ' reveal--visible' : ''}`}

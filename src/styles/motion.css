@@ -15,6 +15,28 @@
   }
 }
 
+@keyframes hero-bg-mobile-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mobile-drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes hero-team-left-enter {
   from {
     opacity: 0;
@@ -76,6 +98,12 @@
 
 .hero__bg-image {
   animation: hero-bg-settle 900ms var(--ease-out) both;
+}
+
+@media (max-width: 768px) {
+  .hero__bg-image {
+    animation: hero-bg-mobile-settle 800ms var(--ease-out) both;
+  }
 }
 
 .hero__team-image--streamers {
@@ -476,6 +504,7 @@
   .reveal--visible .mechanic-card__arrow,
   .reveal--visible .stream__icon,
   .site-header__live-dot,
+  .site-header__mobile-drawer,
   .prediction-saved,
   .leaderboard-row__player {
     animation: none !important;

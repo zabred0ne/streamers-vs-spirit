@@ -15,13 +15,19 @@ export function Header({ gleamUser, isLive, onOpenAuth, onLogout }: HeaderProps)
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileMenuOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   return (
@@ -145,9 +151,10 @@ export function Header({ gleamUser, isLive, onOpenAuth, onLogout }: HeaderProps)
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(true)}
           >
-            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
-              <path d="M0 1H22M0 8H22M0 15H22" stroke="currentColor" strokeWidth="2" />
-            </svg>
+            <span className="site-header__burger-icon" aria-hidden="true">
+              <span className="site-header__burger-bar site-header__burger-bar--top" />
+              <span className="site-header__burger-bar site-header__burger-bar--bottom" />
+            </span>
           </button>
         </div>
       </div>
@@ -159,37 +166,137 @@ export function Header({ gleamUser, isLive, onOpenAuth, onLogout }: HeaderProps)
           aria-modal="true"
           aria-label="Навигация"
         >
-          <button
-            type="button"
-            className="site-header__mobile-close"
-            aria-label="Закрыть меню"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            ×
-          </button>
-          {navItems.map((item) => (
+          <div className="site-header__mobile-top">
             <a
-              key={item.id}
-              href={item.href}
-              className="site-header__mobile-link"
+              href="#top"
+              className="site-header__logo"
+              aria-label="MyCSGO × Team Spirit — на главную"
               onClick={() => setMobileMenuOpen(false)}
             >
-              <span>{item.label}</span>
-              {item.isLiveBadge && (
-                <span className="site-header__live-badge" translate="no">
-                  <img
-                    src="./assets/icon-live-dot.svg"
-                    alt=""
-                    width={6}
-                    height={6}
-                    aria-hidden="true"
-                    className="site-header__live-dot"
-                  />
-                  <span className="site-header__live-text">LIVE</span>
-                </span>
-              )}
+              <img
+                src="./assets/logo-mycsgo.svg"
+                alt="MyCSGO"
+                width={122}
+                height={24}
+                className="site-header__logo-mycsgo"
+              />
+              <span className="site-header__logo-divider" aria-hidden="true" />
+              <span className="site-header__logo-spirit">
+                <img
+                  src="./assets/logo-spirit.svg"
+                  alt="Team Spirit"
+                  width={27}
+                  height={32}
+                  className="site-header__logo-spirit-img"
+                />
+              </span>
             </a>
-          ))}
+
+            <button
+              type="button"
+              className="site-header__mobile-close"
+              aria-label="Закрыть меню"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <img
+                src="./assets/icon-close.svg"
+                alt=""
+                width={24}
+                height={24}
+                aria-hidden="true"
+                className="site-header__mobile-close-icon"
+              />
+            </button>
+          </div>
+
+          <nav className="site-header__mobile-nav" aria-label="Мобильная навигация">
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                className="site-header__mobile-link"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="site-header__mobile-link-text">{item.label}</span>
+                {item.isLiveBadge && (
+                  <span className="site-header__live-badge" translate="no">
+                    <img
+                      src="./assets/icon-live-dot.svg"
+                      alt=""
+                      width={6}
+                      height={6}
+                      aria-hidden="true"
+                      className="site-header__live-dot"
+                    />
+                    <span className="site-header__live-text">LIVE</span>
+                  </span>
+                )}
+              </a>
+            ))}
+          </nav>
+
+          <div className="site-header__mobile-footer">
+            {gleamUser ? (
+              <div className="site-header__mobile-user">
+                <button
+                  type="button"
+                  className="site-header__profile"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenAuth();
+                  }}
+                >
+                  <img
+                    src="./assets/avatar-user.png"
+                    alt=""
+                    width={24}
+                    height={24}
+                    aria-hidden="true"
+                    className="site-header__avatar"
+                  />
+                  <span translate="no">{gleamUser}</span>
+                </button>
+                <span className="site-header__user-divider" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="site-header__logout"
+                  aria-label="Выйти из Gleam"
+                  onClick={() => {
+                    onLogout();
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  <img
+                    src="./assets/icon-logout.svg"
+                    alt=""
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                    className="site-header__logout-icon"
+                  />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="site-header__mobile-auth"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAuth();
+                }}
+              >
+                <img
+                  src="./assets/icon-gleam.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                  aria-hidden="true"
+                  className="site-header__auth-icon"
+                />
+                <span>Войти через Gleam</span>
+              </button>
+            )}
+          </div>
         </div>
       )}
     </header>

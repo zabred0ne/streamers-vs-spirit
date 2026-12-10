@@ -97,10 +97,12 @@ export function Hero({ isLive }: HeroProps) {
 
         <div className="hero__actions">
           <ActionButton variant="danger" wide href="#predictions">
-            сделать предсказание
+            <span className="hero__cta-desktop">сделать предсказание</span>
+            <span className="hero__cta-mobile">предсказания</span>
           </ActionButton>
           <ActionButton variant="primary" wide href="#giveaway">
-            участвовать в розыгрыше
+            <span className="hero__cta-desktop">участвовать в розыгрыше</span>
+            <span className="hero__cta-mobile">розыгрыш</span>
           </ActionButton>
         </div>
 

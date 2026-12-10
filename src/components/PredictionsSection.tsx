@@ -208,6 +208,8 @@ export function PredictionsSection({
             const pick = currentMapPicks[eventItem.id];
             const isLessActive = pick === 'less';
             const isMoreActive = pick === 'more';
+            const compactLess = eventItem.lessLabel.replace(/^МЕНЬШЕ\s+/i, '< ');
+            const compactMore = eventItem.moreLabel.replace(/^БОЛЬШЕ\s+/i, '> ');
 
             return (
               <div
@@ -225,7 +227,10 @@ export function PredictionsSection({
                   onClick={() => handleToggleEventPick(eventItem.id, 'less')}
                 >
                   <span className="event-row__surface">
-                    <span className="event-row__label">{eventItem.lessLabel}</span>
+                    <span className="event-row__label">
+                      <span className="event-row__label-desktop">{eventItem.lessLabel}</span>
+                      <span className="event-row__label-mobile">{compactLess}</span>
+                    </span>
                     <span className="event-row__odds">{eventItem.lessOdds}</span>
                   </span>
                 </button>
@@ -242,7 +247,10 @@ export function PredictionsSection({
                   onClick={() => handleToggleEventPick(eventItem.id, 'more')}
                 >
                   <span className="event-row__surface">
-                    <span className="event-row__label">{eventItem.moreLabel}</span>
+                    <span className="event-row__label">
+                      <span className="event-row__label-desktop">{eventItem.moreLabel}</span>
+                      <span className="event-row__label-mobile">{compactMore}</span>
+                    </span>
                     <span className="event-row__odds">{eventItem.moreOdds}</span>
                   </span>
                 </button>

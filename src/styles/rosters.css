@@ -229,6 +229,12 @@
   background-image: linear-gradient(180deg, var(--color-label-primary) 0%, #d6d7e0 100%);
 }
 
+/* Mobile Team Tabs & Carousel (hidden on desktop/tablet > 768px) */
+.rosters__mobile-tabs,
+.rosters__mobile-carousel {
+  display: none;
+}
+
 @media (max-width: 1200px) {
   .rosters__row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -243,27 +249,58 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .rosters {
-    gap: 40px;
+    gap: 32px;
   }
 
-  .rosters__row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  .rosters__grid {
+    display: none;
   }
 
-  .player-card {
-    height: 280px;
+  .rosters__mobile-tabs {
+    display: flex;
   }
 
-  .player-card__photo-wrap {
-    max-width: 132%;
-    max-height: 132%;
+  .rosters__mobile-carousel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
   }
 
-  .player-card__name {
-    font-size: 24px;
-    line-height: 22px;
+  .rosters__mobile-track {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rosters__mobile-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rosters__mobile-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: center;
+  }
+
+  .rosters__mobile-carousel .player-card {
+    height: auto;
+    aspect-ratio: 335 / 447;
+  }
+
+  .rosters__mobile-carousel .player-card__photo-wrap {
+    width: 118% !important;
+    height: 118.6% !important;
+  }
+
+  .rosters__mobile-carousel .player-card__name {
+    font-size: 30px;
+    line-height: 26px;
   }
 }

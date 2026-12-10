@@ -78,22 +78,23 @@
 
 @media (max-width: 960px) {
   .mechanics {
-    gap: 40px;
+    gap: 32px;
   }
 
   .mechanics__grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .mechanic-card {
-    padding: 36px 24px;
+    padding: 48px 32px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .mechanic-card__condition,
   .mechanic-card__effect {
-    font-size: 17px;
-    line-height: 23px;
+    font-size: 20px;
+    line-height: 26px;
   }
 }

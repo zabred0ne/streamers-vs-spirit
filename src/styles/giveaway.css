@@ -16,12 +16,27 @@
   flex-wrap: wrap;
 }
 
+.giveaway__promo-mobile {
+  display: none;
+}
+
+.giveaway__showcase {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .giveaway__grid {
   width: 100%;
   padding-top: 16px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 15px;
+}
+
+.giveaway__dots {
+  display: none;
 }
 
 /* Skin Card (exact 276x332 proportion & bottom rarity line) */
@@ -154,50 +169,76 @@
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 768px) {
   .giveaway {
     gap: 32px;
   }
 
   .giveaway__actions {
+    margin-top: 16px;
     width: 100%;
     flex-direction: column;
+    gap: 12px;
   }
 
-  .giveaway__actions .action-button {
-    width: 100%;
-    max-width: 360px;
+  .giveaway__promo-desktop {
+    display: none;
+  }
+
+  .giveaway__promo-mobile {
+    display: inline;
+  }
+
+  .giveaway__showcase {
+    gap: 20px;
   }
 
   .giveaway__grid {
-    gap: 10px;
+    display: flex;
+    padding-top: 0;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .giveaway__grid::-webkit-scrollbar {
+    display: none;
   }
 
   .skin-card {
-    height: 264px;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 332px;
+    scroll-snap-align: center;
   }
 
   .skin-card__media {
-    width: 82%;
-    height: 132px;
-    top: calc(50% - 26px);
+    width: 256px;
+    height: 192px;
+    top: calc(50% - 34px);
   }
 
   .skin-card__info,
   .skin-card__weapon,
   .skin-card__name {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 18px;
+    line-height: 24px;
   }
 
   .skin-card__info {
-    padding-bottom: 20px;
+    padding: 0 10px 32px;
   }
 
   .skin-card__float {
-    top: 10px;
-    right: 10px;
-    font-size: 12px;
-    line-height: 14px;
+    top: 15px;
+    right: 15px;
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  .giveaway__dots {
+    display: flex;
   }
 }
